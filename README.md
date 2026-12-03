@@ -10,6 +10,12 @@ Descarga **[`descargas/WAIRUA 360 Studio.exe`](descargas/)** (Windows 10/11, no 
 
 También hay una versión **HTML** que funciona en Edge/Chrome sin instalar nada (inyecta y previsualiza; el Taller solo genera comandos).
 
+## Vídeo de prueba
+
+[`muestras/Jardin_japones_360_sin_metadatos.mp4`](muestras/) es un jardín japonés 360° (3840 × 1920, 30 s, H.264 + AAC) **sin metadatos esféricos**, listo para probar la inyección, el visor y el Taller. Se genera con los scripts de [`herramientas/video_prueba_360/`](herramientas/video_prueba_360/).
+
+![vista previa](muestras/Jardin_japones_360_vista_previa.jpg)
+
 ## Qué hace
 
 - **Metadatos sin recodificar**: Spherical Video V1 (XML GSpherical) y V2 (`st3d`/`sv3d`), audio ambisónico (`SA3D`), XMP GPano para fotos. Mueve el índice `moov` al inicio (faststart). La imagen queda intacta.
@@ -28,6 +34,10 @@ También hay una versión **HTML** que funciona en Edge/Chrome sin instalar nada
 | `app/*.go` | Lanzador de escritorio en Go: servidor local en 127.0.0.1 con token, ventana Edge/Chrome en modo app, diálogos nativos de Windows, ensamblado en streaming, trabajos FFmpeg. |
 | `assets/` | Logos, icono, mascota (recortes) y originales. |
 | `test/` | Pruebas del núcleo (Node) y de la interfaz (Playwright). |
+| `descargas/` | Ejecutable de Windows, versión HTML y `LEEME.txt` para usuarios. |
+| `muestras/` | Vídeo 360 de prueba sin metadatos y su vista previa. |
+| `herramientas/video_prueba_360/` | Generador procedural (Python + FFmpeg) del vídeo de prueba. |
+| `docs/capturas/` | Capturas de la interfaz. |
 
 ## Compilar
 

@@ -1,6 +1,10 @@
 dist/
 app/web/
 *.exe
+*.npz
+static_*.png
+frame_*.png
+audio.wav
 node_modules/
 __pycache__/
 !descargas/*.exe
