@@ -1,0 +1,5 @@
+dist/
+app/web/
+*.exe
+node_modules/
+__pycache__/

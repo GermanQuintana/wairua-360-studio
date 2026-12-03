@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WAIRUA 360 Studio</title>
+<link rel="icon" href="__ICON__"><link rel="x-old" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232ee6c5'/%3E%3Cstop offset='1' stop-color='%237c6cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='27' fill='%2306090f' stroke='url(%23g)' stroke-width='5'/%3E%3Cellipse cx='32' cy='32' rx='11' ry='27' fill='none' stroke='url(%23g)' stroke-width='3.5'/%3E%3Cpath d='M6 32h52' stroke='url(%23g)' stroke-width='3.5'/%3E%3C/svg%3E">
+<style>/*__CSS__*/</style>
+<script>/*__WAIRUA_BOOT__*/</script>
+<script>window.WAIRUA_ASSETS={full:"__LOGO_FULL__",dark:"__LOGO_DARK__",mark:"__LOGO_MARK__"};</script>
+</head>
+<body>
+<div id="intro" aria-label="WAIRUA 360 Studio">
+  <canvas id="introStars"></canvas>
+  <div class="i-stage">
+    <div class="i-logo">
+      <div class="i-wwrap"><img class="i-w" src="__LOGO_MARK__" alt=""><div class="i-shine"></div></div>
+      <div class="i-pwrap">
+        <img class="i-peng" src="__PENG_SELFIE__" alt="">
+        <svg class="i-ring" viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="46" ry="20" fill="none" stroke="#e9eef6" stroke-width="2.4" stroke-dasharray="5 6"/><path d="M78 26 l10 4 -8 7" fill="none" stroke="#e9eef6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="i-flash"></div>
+      </div>
+    </div>
+    <img class="i-text" src="__LOGO_TEXT__" alt="wairua">
+    <div class="i-studio">360 STUDIO</div>
+    <div class="i-bar"><i></i></div>
+    <div class="i-status">Iniciando…</div>
+  </div>
+  <div class="i-skip">Clic o tecla para saltar</div>
+</div>
+<div class="app">
+  <header>
+    <div class="brand">
+      <img src="__LOGO_MARK__" alt="Wairua" class="mark">
+      <div><b>WAIRUA</b> <b class="studio">360 STUDIO</b><span>Inyector de metadatos esféricos · 360° · 180° · VR · 3D</span></div>
+      <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00a3e0"/><stop offset=".5" stop-color="#3b8fd0"/><stop offset="1" stop-color="#0b5ba3"/></linearGradient></defs></svg>
+    </div>
+    <div class="hspace"></div>
+    <span class="pill" id="pEngine"><i></i><span>Navegador</span></span>
+    <span class="pill" id="pFfmpeg" style="cursor:pointer" title="Abrir el Taller"><i></i><span>FFmpeg</span></span>
+    <button class="btn ghost" id="bHelp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Guía</button>
+  </header>
+
+  <main>
+    <aside class="left">
+      <div class="card">
+        <h3>Archivo</h3>
+        <div class="drop" id="drop">
+          <svg viewBox="0 0 48 48" fill="none" stroke="url(#lg)" stroke-width="2.4"><circle cx="24" cy="24" r="19"/><ellipse cx="24" cy="24" rx="8" ry="19"/><path d="M5 24h38"/><path d="M24 14v12m0 0 5-5m-5 5-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <b>Suelta aquí tus vídeos o fotos 360</b>
+          <small>MP4 · MOV · JPEG — varios a la vez para procesar en lote</small>
+          <div class="row"><button class="btn sm" id="bOpen">Abrir vídeo</button><button class="btn sm" id="bOpenImg">Abrir foto</button></div>
+        </div>
+        <input type="file" id="fileIn" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v,.insv,.mkv,.webm" multiple hidden>
+        <input type="file" id="imgIn" accept="image/jpeg,.jpg,.jpeg,.insp" multiple hidden>
+        <div class="queue" id="queue"></div>
+      </div>
+
+      <div class="card hidden" id="infoCard">
+        <h3>Propiedades <span class="n" id="infoTags"></span></h3>
+        <div class="fname" id="fName"></div>
+        <dl class="kv" id="kv"></dl>
+      </div>
+
+      <div class="card">
+        <h3>Diagnóstico <span class="n" id="diagCount"></span></h3>
+        <div class="diag" id="diag"><div class="empty">Carga un archivo para analizarlo.</div></div>
+      </div>
+    </aside>
+
+    <section class="stage">
+      <div class="viewer" id="viewer">
+        <canvas id="gl"></canvas>
+        <div class="splash" id="splash">
+          <div>
+            <img class="splashPeng" src="__PENG_KNEEL__" alt="">
+            <h2>Visor esférico en tiempo real</h2>
+            <p>Arrastra para mirar alrededor · rueda para zoom · doble clic para centrar</p>
+          </div>
+        </div>
+        <div class="vtool" id="vtool">
+          <div class="seg" id="segMode">
+            <button data-m="0" class="on" title="Vista esférica (como en las gafas o YouTube)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/></svg>Esfera</button>
+            <button data-m="2" title="Fotograma plano equirectangular con rejilla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M3 12h18M12 6v12"/></svg>Plano</button>
+            <button data-m="1" title="Pequeño planeta (proyección estereográfica)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="14" r="5"/><path d="M12 9V4M8 10 5 6m11 4 3-4"/></svg>Planeta</button>
+          </div>
+          <div class="vsep"></div>
+          <div class="seg" id="segEye">
+            <button data-e="0" class="on" title="Ojo izquierdo">Izq</button>
+            <button data-e="1" title="Ojo derecho">Der</button>
+            <button data-e="2" title="Anaglifo rojo/cian para comprobar el 3D">3D</button>
+          </div>
+          <div class="vsep"></div>
+          <div class="seg">
+            <button id="tGrid" title="Rejilla de latitud/longitud y horizonte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16M8 4v16M16 4v16"/></svg></button>
+            <button id="tShot" title="Captura PNG de la vista actual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+            <button id="tFull" title="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          </div>
+        </div>
+        <div class="hud2">
+          <button class="btn sm" id="bSetView" title="Usa la dirección que miras ahora como vista inicial del vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Fijar vista inicial</button>
+          <button class="btn sm" id="bGoInit">Ir a vista inicial</button>
+          <button class="btn sm" id="bLookDown">Mirar al suelo</button>
+        </div>
+        <div class="hud" id="hud">yaw 0° · pitch 0° · FOV 90°</div>
+        <svg class="compass" id="compass" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="rgba(8,12,19,.7)" stroke="rgba(255,255,255,.15)"/><path id="cmpFov" fill="rgba(31,209,232,.25)" stroke="#1fd1e8" stroke-width="1"/><circle id="cmpInit" r="3.5" fill="#2f6fd6"/><text x="32" y="11" fill="#8a95a8" font-size="8" text-anchor="middle" font-family="Segoe UI">0°</text><circle cx="32" cy="32" r="2.5" fill="#fff"/></svg>
+      </div>
+      <div class="transport" id="transport">
+        <button class="icon-btn" id="bPlay" title="Reproducir / pausa (espacio)"><svg viewBox="0 0 24 24" fill="currentColor" id="icPlay"><path d="M7 5v14l12-7z"/></svg></button>
+        <button class="icon-btn" id="bStepB" title="Fotograma anterior (,)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14l-10-7z"/></svg></button>
+        <button class="icon-btn" id="bStepF" title="Fotograma siguiente (.)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l10-7z"/></svg></button>
+        <input type="range" id="seek" min="0" max="1000" value="0">
+        <span class="time" id="time">00:00.0 / 00:00.0</span>
+        <button class="icon-btn" id="bMute" title="Silencio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="muteX" d="M17 9l4 6M21 9l-4 6"/></svg></button>
+      </div>
+    </section>
+
+    <aside class="right">
+      <div class="tabs" id="tabs">
+        <button data-t="meta" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Metadatos</button>
+        <button data-t="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Taller</button>
+      </div>
+
+      <div id="tabMeta" class="tabpane">
+        <div class="card">
+          <h3>Formato de proyección</h3>
+          <div class="formats" id="formats"></div>
+          <div id="customBox" class="hidden">
+            <div class="field"><label>Campo horizontal <output id="oH">360°</output></label><input type="range" id="rH" min="60" max="360" step="1" value="360"></div>
+            <div class="field"><label>Campo vertical <output id="oV">180°</output></label><input type="range" id="rV" min="30" max="180" step="1" value="180"></div>
+            <div class="field"><label>Desplazamiento vertical <output id="oO">0°</output></label><input type="range" id="rO" min="-75" max="75" step="1" value="0"></div>
+            <div class="field"><label>Estéreo</label>
+              <div class="chip-row" id="stereoChips"><button class="chip on" data-s="0">Mono</button><button class="chip" data-s="1">Arriba / abajo</button><button class="chip" data-s="2">Lado a lado</button></div>
+            </div>
+          </div>
+          <div class="note" id="fmtNote"></div>
+          <button class="btn sm hidden" id="bGoMask" style="margin-top:8px">Ocultar parte de un 360 → Taller</button>
+        </div>
+
+        <div class="card">
+          <h3>Vista inicial</h3>
+          <div class="row3">
+            <div class="num"><span>Yaw</span><input id="nYaw" type="number" step="1" value="0"></div>
+            <div class="num"><span>Pitch</span><input id="nPitch" type="number" step="1" value="0"></div>
+            <div class="num"><span>Roll</span><input id="nRoll" type="number" step="1" value="0"></div>
+          </div>
+          <div class="note">Mira en el visor hacia donde quieras que empiece el espectador y pulsa <b>Fijar vista inicial</b>.</div>
+        </div>
+
+        <div class="card">
+          <h3>Opciones</h3>
+          <label class="sw"><div><b>Audio espacial ambisónico</b><small id="saNote">Pistas ambiX de 4, 9 o 16 canales</small></div><span class="tg"><input type="checkbox" id="oSA"><i></i></span></label>
+          <label class="sw"><div><b>Optimizar para streaming</b><small>Mueve el índice «moov» al inicio sin recodificar</small></div><span class="tg"><input type="checkbox" id="oFast" checked><i></i></span></label>
+          <details class="adv">
+            <summary>Avanzado</summary>
+            <label class="sw"><div><b>Metadatos V1 (XML GSpherical)</b><small>YouTube, Facebook, reproductores antiguos</small></div><span class="tg"><input type="checkbox" id="oV1" checked><i></i></span></label>
+            <label class="sw"><div><b>Metadatos V2 (st3d / sv3d)</b><small>Necesario para VR180 y estéreo moderno</small></div><span class="tg"><input type="checkbox" id="oV2" checked><i></i></span></label>
+            <div class="field"><label>Software de cosido declarado</label><input class="in" id="oSw" value="WAIRUA 360 Studio"></div>
+            <div class="field"><label>Sufijo del archivo de salida</label><input class="in" id="oSuffix" value="auto"></div>
+          </details>
+        </div>
+
+        <div class="cta">
+          <div class="prog" id="prog"><i></i></div>
+          <button class="btn primary" id="bInject" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Inyectar y guardar</span></button>
+          <div class="row2">
+            <button class="btn sm" id="bBatch" disabled>Procesar cola</button>
+            <button class="btn sm" id="bStrip" disabled>Quitar metadatos</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="tabShop" class="tabpane hidden">
+        <div class="card" id="shopGate">
+          <h3>Taller de corrección</h3>
+          <p class="note" id="shopGateMsg" style="margin:0"></p>
+        </div>
+        <div class="card">
+          <h3>Ocultar zona · recorte de campo</h3>
+          <label class="sw"><div><b>Ocultar parte de la esfera</b><small>Ej.: dejar visibles 270° y tapar lo de detrás</small></div><span class="tg"><input type="checkbox" id="mOn"><i></i></span></label>
+          <div class="chip-row" id="mModes" style="margin-top:6px"><button class="chip on" data-m="fill">Rellenar con fondo</button><button class="chip" data-m="crop">Recortar de verdad</button></div>
+          <div class="note" id="mModeNote">El vídeo sigue siendo 360°: la zona oculta se sustituye por el fondo elegido.</div>
+          <div class="field"><label>Campo visible horizontal <output id="oMH">270°</output></label><input type="range" id="rMH" min="60" max="360" value="270"></div>
+          <div class="chip-row" style="margin-top:6px"><button class="chip" data-h="180">180°</button><button class="chip" data-h="220">220°</button><button class="chip" data-h="270">270°</button><button class="chip" data-h="300">300°</button><button class="chip" data-h="360">360°</button></div>
+          <div class="field"><label>Centro de la zona visible <output id="oMC">0°</output></label><input type="range" id="rMC" min="-180" max="180" value="0"></div>
+          <button class="btn sm ghost" id="bMCview" style="margin-top:4px">◎ Centrar en lo que miro ahora</button>
+          <div class="row2">
+            <div class="field"><label>Límite superior <output id="oMT">90°</output></label><input type="range" id="rMT" min="0" max="90" value="90"></div>
+            <div class="field"><label>Límite inferior <output id="oMB">-90°</output></label><input type="range" id="rMB" min="-90" max="0" value="-90"></div>
+          </div>
+          <div class="field"><label>Borde suave <output id="oMF">3°</output></label><input type="range" id="rMF" min="0" max="20" value="3"></div>
+          <div class="field" id="mBgBox"><label>Fondo de la zona oculta</label>
+            <div class="chip-row" id="mBgs"><button class="chip on" data-b="universe">Universo</button><button class="chip" data-b="black">Negro</button><button class="chip" data-b="color">Color</button><button class="chip" data-b="logos">Mini logos</button><button class="chip" data-b="image">Imagen…</button></div>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:8px"><span class="lbl">Color</span><input type="color" id="mColor" value="#0a0f18" style="width:40px;height:26px;border:0;background:none;padding:0"><button class="btn sm ghost" id="bBgImg">Subir imagen de fondo</button></div>
+          </div>
+          <input type="file" id="bgIn" accept="image/*" hidden>
+        </div>
+        <div class="card">
+          <h3>Punto ciego (nadir / trípode)</h3>
+          <label class="sw"><div><b>Tapar el punto ciego</b><small>Parche circular en el polo inferior</small></div><span class="tg"><input type="checkbox" id="nOn"><i></i></span></label>
+          <div class="chip-row" id="nModes" style="margin-top:6px"><button class="chip on" data-n="logo">Logo</button><button class="chip" data-n="color">Color sólido</button><button class="chip" data-n="blur">Desenfoque</button></div>
+          <div class="field"><label>Tamaño <output id="oNs">22°</output></label><input type="range" id="rNs" min="5" max="45" value="22"></div>
+          <div class="field"><label>Giro del logo <output id="oNr">0°</output></label><input type="range" id="rNr" min="-180" max="180" value="0"></div>
+          <div style="display:flex;gap:10px;align-items:center;margin-top:10px">
+            <div class="logo-prev" id="logoPrev"></div>
+            <div style="display:flex;flex-direction:column;gap:6px;flex:1">
+              <div class="chip-row" id="nLogos"><button class="chip on" data-l="light">WAIRUA claro</button><button class="chip" data-l="dark">WAIRUA oscuro</button><button class="chip" data-l="mark">Solo W</button><button class="chip" data-l="custom">Propio</button></div>
+              <div style="display:flex;gap:6px;align-items:center"><button class="btn sm" id="bLogo">Subir otro logo…</button><span class="lbl">Fondo</span><input type="color" id="nColor" value="#ffffff" style="width:40px;height:26px;border:0;background:none;padding:0"></div>
+            </div>
+          </div>
+          <input type="file" id="logoIn" accept="image/*" hidden>
+        </div>
+        <div class="card">
+          <h3>Medidas y fotogramas</h3>
+          <div class="field"><label>Resolución de salida</label>
+            <select class="in" id="sRes"><option value="keep">Mantener</option><option value="fix">Corregir relación de aspecto (auto)</option><option value="3840x1920">3840 × 1920 · 4K</option><option value="5760x2880">5760 × 2880 · 5.7K</option><option value="7680x3840">7680 × 3840 · 8K</option><option value="8192x4096">8192 × 4096 · 8K máx. YouTube</option><option value="4096x2048">4096 × 2048 · Quest / móvil</option><option value="custom">Personalizada…</option></select>
+          </div>
+          <div class="row2 hidden" id="resCustom" style="margin-top:8px"><div class="num"><span>Ancho</span><input id="nW" type="number" value="3840" step="2"></div><div class="num"><span>Alto</span><input id="nH" type="number" value="1920" step="2"></div></div>
+          <div class="field"><label>Fotogramas por segundo</label>
+            <select class="in" id="sFps"><option value="keep">Mantener</option><option value="cfr">Mantener y forzar constante (corrige VFR)</option><option>23.976</option><option>24</option><option>25</option><option>29.97</option><option>30</option><option>50</option><option>60</option></select>
+          </div>
+          <div class="field"><label>Recorte temporal</label>
+            <div class="row2"><div class="num"><span>Inicio</span><input id="tIn" type="number" step="0.1" min="0" value="0"></div><div class="num"><span>Fin</span><input id="tOut" type="number" step="0.1" min="0" value="0"></div></div>
+            <div class="row2"><button class="btn sm ghost" id="bMarkIn">⟵ Marcar inicio</button><button class="btn sm ghost" id="bMarkOut">Marcar fin ⟶</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Codificación</h3>
+          <div class="row2">
+            <div class="field" style="margin-top:0"><label>Códec</label><select class="in" id="sCodec"><option value="hevc">H.265 / HEVC</option><option value="h264">H.264 / AVC</option><option value="copy">Copiar (sin recodificar)</option></select></div>
+            <div class="field" style="margin-top:0"><label>Motor</label><select class="in" id="sEnc"><option value="cpu">CPU (x264/x265)</option></select></div>
+          </div>
+          <div class="field"><label>Calidad <output id="oQ">Alta · 18</output></label><input type="range" id="rQ" min="12" max="32" value="18"></div>
+          <label class="sw"><div><b>Inyectar metadatos al terminar</b><small>Aplica el formato de la pestaña Metadatos</small></div><span class="tg"><input type="checkbox" id="oAuto" checked><i></i></span></label>
+          <div class="field"><label>Comando FFmpeg <button class="btn sm ghost" id="bCopyCmd">Copiar</button></label><div class="code" id="cmd">—</div></div>
+          <div class="cta">
+            <div class="prog" id="prog2"><i></i></div>
+            <button class="btn primary" id="bRun" disabled><span>Procesar con FFmpeg</span></button>
+            <button class="btn sm hidden" id="bLocate">Ya lo tengo: localizar ffmpeg.exe…</button>
+            <div class="row2"><button class="btn sm" id="bPatchPng" disabled>Descargar capa PNG</button><button class="btn sm" id="bCancel" disabled>Cancelar</button></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+  <footer><span id="ver">WAIRUA 360 Studio 1.0</span><span>·</span><span class="log" id="log">Listo.</span><span>© Wairua Veterinary Precision Medicine</span></footer>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<div class="dropall" id="dropall"><b>Suelta para analizar</b></div>
+
+<div class="modal" id="help"><div class="box">
+  <h2>Guía rápida · WAIRUA 360 Studio</h2>
+  <p>Este programa no recodifica el vídeo al inyectar: reescribe solo el índice del archivo, por lo que la imagen queda intacta y el proceso tarda segundos aunque el archivo pese varios GB.</p>
+  <h4>1 · Exporta bien desde la cámara</h4>
+  <ul><li><b>Insta360</b>: los .insv/.insp son ojos de pez sin unir. Expórtalos en Insta360 Studio como <i>vídeo 360</i> (equirectangular 2:1, H.265, «metadatos 360» activado si existe).</li><li>Si tu editor (Premiere, DaVinci, Final Cut) pierde los metadatos al exportar, este programa los repone.</li></ul>
+  <h4>2 · Elige el formato</h4>
+  <table><tr><th>Formato</th><th>Relación</th><th>Ejemplo</th></tr>
+  <tr><td>360° mono</td><td>2:1</td><td>5760×2880, 3840×1920</td></tr>
+  <tr><td>360° 3D arriba/abajo</td><td>1:1</td><td>5760×5760</td></tr>
+  <tr><td>360° 3D lado a lado</td><td>4:1</td><td>7680×1920</td></tr>
+  <tr><td>180° mono</td><td>1:1</td><td>4096×4096</td></tr>
+  <tr><td>VR180 3D (lado a lado)</td><td>2:1</td><td>5760×2880, 8192×4096</td></tr>
+  <tr><td>Personalizado</td><td>libre</td><td>Panorámicas parciales (p. ej. 220°×120°)</td></tr></table>
+  <h4>3 · Corrige problemas</h4>
+  <ul><li><b>Punto ciego</b>: tapa el trípode o el palo invisible con un logo, un color o desenfoque (Taller).</li><li><b>Medidas raras</b>: corrige la relación de aspecto o baja a 8192 px de ancho para YouTube.</li><li><b>Fotogramas variables</b> (móviles, grabación de pantalla): fuerza fps constantes para evitar tirones y desincronía.</li></ul>
+  <h4>4 · Sube</h4>
+  <ul><li><b>YouTube</b>: el procesado 360 tarda más que el normal; hasta 1 h después de publicar puede verse plano.</li><li><b>Facebook / Meta Quest</b>: admite V1; para VR180 usa V2.</li><li><b>Fotos</b>: se escribe XMP GPano, válido para Facebook, Google Fotos y la mayoría de visores.</li></ul>
+  <h4>Atajos</h4>
+  <p>Espacio reproducir · , . fotograma · ← → ↑ ↓ mirar · + − zoom · 1/2/3 modo de vista · F pantalla completa · I fijar vista inicial</p>
+  <div style="text-align:right;margin-top:14px"><button class="btn" id="bHelpClose">Entendido</button></div>
+</div></div>
+
+<video id="vid" playsinline crossorigin="anonymous" preload="auto" style="display:none"></video>
+<script>/*__CORE__*/</script>
+<script>/*__APP__*/</script>
+<script>/*__INTRO__*/</script>
+</body>
+</html>
