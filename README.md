@@ -6,7 +6,7 @@ Inyector de metadatos esféricos para vídeos y fotos **360°, 180°, VR180 y 3D
 
 ## Descarga
 
-Ve a **[Releases](../../releases)** y descarga `WAIRUA 360 Studio.exe` (Windows 10/11, no requiere instalación). La primera vez SmartScreen puede avisar porque no está firmado: *Más información → Ejecutar de todas formas*.
+Descarga **[`descargas/WAIRUA 360 Studio.exe`](descargas/)** (Windows 10/11, no requiere instalación): abre el archivo en GitHub y pulsa *Download raw file*. La primera vez SmartScreen puede avisar porque no está firmado: *Más información → Ejecutar de todas formas*.
 
 También hay una versión **HTML** que funciona en Edge/Chrome sin instalar nada (inyecta y previsualiza; el Taller solo genera comandos).
 

@@ -1,0 +1,26 @@
+WAIRUA 360 Studio 1.3
+=====================
+
+1. Haz doble clic en «WAIRUA 360 Studio.exe». Se abre como ventana propia (usa Edge en modo aplicación).
+   La primera vez Windows SmartScreen puede avisar porque el programa no está firmado:
+   «Más información» > «Ejecutar de todas formas».
+2. Abre o arrastra vídeos MP4/MOV o fotos JPEG 360. Elige el formato, revisa el diagnóstico y pulsa
+   «Inyectar y guardar». No se recodifica nada: el original no se toca y el proceso tarda segundos.
+3. Taller (ocultar zona, punto ciego, medidas, fps, recorte, códec): necesita FFmpeg.
+   Botón «Instalar FFmpeg» (usa winget de Windows; el programa lo detecta solo al terminar, sin reiniciar).
+   Si ya lo tienes descargado: «Localizar ffmpeg.exe…» o deja ffmpeg.exe junto a este .exe.
+
+Novedades 1.1
+- Logo e icono WAIRUA. Parche del nadir con logo WAIRUA claro, oscuro, solo W o el tuyo (se recuerda).
+- Ocultar zona: deja visibles p. ej. 270° y rellena lo de detrás con universo, negro, color, mini logos
+  o una imagen tuya (sigue siendo 360), o recórtalo de verdad para un archivo más ligero (panorama parcial).
+- «Personalizado» declara un vídeo que YA es parcial; no recorta. Para ocultar parte de un 360, usa el Taller.
+
+«WAIRUA 360 Studio (navegador).html» es la misma aplicación sin instalar nada (Edge o Chrome):
+inyecta y previsualiza igual; el Taller solo genera el comando FFmpeg y el parche PNG.
+
+Registro de errores: %LOCALAPPDATA%\Wairua360\wairua360.log
+
+Novedades 1.2-1.3
+- Pantalla de inicio animada con el logo y la mascota pingüino.
+- El Taller funciona también con vídeos arrastrados (localiza el archivo solo).
